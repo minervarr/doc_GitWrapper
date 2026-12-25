@@ -1,0 +1,16 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What git\_wrapper Is}
+git\_wrapper is a command-line program that sits in front of two commands of Git \parencite{gitdocs}: \texttt{git commit} and \texttt{git push}. It exists because three mistakes had already cost the author a rewrite of history, and the program makes each of them structurally impossible instead of merely unlikely.
+
+\section{The Three Mistakes It Prevents}
+\begin{enumerate}
+  \item \textbf{A foreign identity on commits.} Every commit is made with the author and the committer forced to \texttt{nava <nava@noreply.com>}. Any \texttt{Co-Authored-By:} line, any \texttt{Claude-Session:} line, any ``Generated with \ldots{} Claude'' line, and any line with a robot emoji is removed from the message before Git sees it.
+  \item \textbf{The wrong push order with submodules.} A repository that contains submodules must not reach the server before the submodules do, or a fresh copy would point at a commit that the server does not have. The program pushes every submodule that has unpushed commits first and the parent last, and it stops before touching the parent if any submodule push fails.
+  \item \textbf{The wrong key or token for a remote.} With several accounts or several sites, a single SSH key is not enough. The program chooses the key or token for each remote, parent and submodules alike, from a small rules file, and remembers an unambiguous key the first time it sees one.
+\end{enumerate}
+
+\section{Where It Runs}
+The program is written in C++17 and runs on Linux and Windows. Its build tooling is a Python program that needs only the standard library. On Arch Linux it is also available as an installable package.
+
+\section{Who Should Read What}
+Everyday users need Chapter~\ref{ch:usage}. Chapter~\ref{ch:ref} is the command reference. Chapters~\ref{ch:arch} and~\ref{ch:dev} are for people who change or build the program.

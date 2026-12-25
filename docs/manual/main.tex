@@ -1,0 +1,39 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+% Preamble: title page data. The class prints it with \maketitle.
+% Title: Title Case, bold, on the title page.
+\title{git\_wrapper Manual}
+% Author(s): one \author per person.
+\author{The git\_wrapper Project}
+% Affiliation: department and institution.
+\affiliation{minervarr}
+% Kind of document: free text (Doctoral Dissertation, Master's Thesis, Technical Report...).
+\documenttype{Software Manual}
+% Any extra line for the title page: submission statement, degree, committee...
+\submissionnote{Version 0.2.0}
+\duedate{2026-12-19}
+% Abstract: optional in student papers, required in manuscripts.
+
+\begin{document}
+\maketitle
+% Front matter, in this order: dedication, acknowledgments, abstract, contents and lists.
+\begin{abstract}
+git\_wrapper is a small command-line program that wraps the git commands commit and push so that three costly mistakes become impossible: commits that credit a foreign identity, pushes in which a parent repository reaches the server before its submodules, and pushes made with the wrong SSH key or token. This manual describes what the program does, how to install and use it, how it is built, how each source file contributes, and how to build and test it.
+\end{abstract}
+\tableofcontents
+
+% One file per chapter, in chapters/. \include starts each chapter on a new page.
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+% The reference list, built by biber from refs.bib. Keep it before the appendices.
+\printreferences
+
+\end{document}

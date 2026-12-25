@@ -1,0 +1,37 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using the Program}\label{ch:usage}
+\section{Installing}
+On Arch Linux, open the file \texttt{git\_wrapper-*.pkg.tar.zst} with the system software installer; the program is installed as \texttt{git\_wrapper} and can be run from any terminal. The package recipe is in \texttt{packaging/arch}. On Windows, build the program once (Chapter~\ref{ch:dev}) and either add the folder \texttt{build\textbackslash windows} to the PATH or copy \texttt{git\_wrapper.exe} to a folder that is already on it. Git itself must be installed.
+
+\section{The Everyday Loop}
+Open a terminal inside the project you are working on (any sub-folder works) and type:
+\begin{verbatim}
+git_wrapper save "Add resize handling"
+\end{verbatim}
+The program stages all changes, commits them as nava with a cleaned message, and pushes. If the project has submodules with new commits, they are pushed first.
+
+To look at the commit before sending it, use two steps:
+\begin{verbatim}
+git_wrapper commit "Add resize handling"
+git log -1
+git_wrapper push
+\end{verbatim}
+
+\section{After a History Rewrite}
+If history was rewritten, a normal push is refused by the server. Use \texttt{git\_wrapper push --force}. This is a \emph{force with lease}: it refuses to overwrite commits on the server that you have not fetched. The submodule is still pushed before the parent. Local backup branches are never pushed, because only the current branch is sent to \texttt{origin}.
+
+\section{Choosing Keys and Tokens}
+Most of the time nothing needs to be set up. On each push the program looks for a rule that matches the remote; if there is none, it looks in \texttt{\textasciitilde/.ssh} for a single key whose name contains the owner or the host (for example \texttt{id\_ed25519\_minervarr}), uses it, and saves the choice. If two keys match, it refuses to guess and asks you to pick one:
+\begin{verbatim}
+git_wrapper keys add github.com/minervarr ~/.ssh/id_ed25519_minervarr
+git_wrapper keys whoami
+\end{verbatim}
+The second command shows, read-only, which key or token each remote of the current project would use and why.
+
+\section{When Something Goes Wrong}
+\begin{description}
+  \item[``detached HEAD''] The project is not on a branch. Switch to one, then retry. Pinned third-party submodules are skipped on purpose.
+  \item[``un-pushed commits with a Co-Authored-By trailer''] A commit was made with plain \texttt{git}. Rewrite it so only nava appears, then push again.
+  \item[``several candidate keys \ldots{} refusing to guess''] Choose with \texttt{keys add} or \texttt{--key}.
+  \item[Lease rejected] The server moved. Run \texttt{git fetch}, check, and retry.
+\end{description}

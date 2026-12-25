@@ -1,0 +1,35 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:dev}
+\section{Requirements}
+Linux: CMake, Ninja, a C++17 compiler, and Git. Windows: Visual Studio Build Tools with the C++ workload, Git, and Ninja. The Python builder needs Python 3.12 or newer and nothing else; \texttt{uv} is a development convenience, not a requirement.
+
+\section{Build}
+\begin{verbatim}
+./scripts/build.sh                   # Linux: menu, output in build/linux/
+./scripts/build.sh build --release   # portable baseline
+./scripts/build.sh package           # universal, v3, v4, zen4 tarballs
+./scripts/build.sh aur               # Arch .pkg.tar.zst in dist/linux/
+scripts\Build.bat                    # Windows
+\end{verbatim}
+Add \texttt{--dry-run} to print the CMake commands without running anything. A direct out-of-tree build also works:
+\begin{verbatim}
+cmake -S . -B /tmp/gw-build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build /tmp/gw-build
+\end{verbatim}
+The \texttt{v4} and \texttt{zen4} variants trap on processors that lack those instructions; build them only for a machine you know.
+
+\section{Test}
+The C++ tests cover the pure logic: URL parsing, rule matching, quoting, and message sanitizing. They build as \texttt{git\_wrapper\_tests} and run with \texttt{ctest --test-dir BUILD}; at the time of writing there are 43 checks. The builder has its own suite of 112 tests, which uses fake tools and needs no compiler:
+\begin{verbatim}
+cd test_GitWrapper/builder_tests && uv run --project ../../src_GitWrapper/scripts pytest
+\end{verbatim}
+(In the split layout the C++ tests and the builder tests live in the sibling repository \texttt{test\_GitWrapper}; configuring it with CMake builds the program and registers \texttt{git\_wrapper\_tests} and, when pytest is available, \texttt{git\_wrapper\_builder\_pytest}.)
+Formatting and types are checked with \texttt{uv format --check} and \texttt{uv check}.
+
+\section{Rules for Contributors}
+\begin{itemize}
+  \item The builder uses only the standard library at run time. Test tools belong in the development dependency group.
+  \item \texttt{build\_pyz.py} stays outside the archive and must work with a plain interpreter.
+  \item The C++ build is never driven by hand-written compiler commands; everything goes through CMake.
+  \item Commit messages must always be made with this program, never with plain \texttt{git commit}.
+\end{itemize}

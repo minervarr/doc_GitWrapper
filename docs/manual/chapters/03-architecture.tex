@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:arch}
+The source is in \texttt{src/}, one file per concern, wired together by \texttt{CMakeLists.txt} \parencite{cmakedocs}.
+
+\section{Modules}
+\begin{description}
+  \item[\texttt{config.h}] The constants \texttt{kName} and \texttt{kEmail}: the single place where the forced identity is defined.
+  \item[\texttt{util}] Lowercasing, trimming, safe shell quoting, and the \texttt{*}/\texttt{?} glob matcher used by the rules.
+  \item[\texttt{process.h}] The portable process interface: spawn Git without a shell for anything that changes state, capture the output of read-only queries, temporary files, home and configuration folders, the path of the program itself, and hidden token input. It has two implementations, \texttt{platform/linux/process\_posix.cc} and \texttt{platform/windows/process\_win.cc}, chosen by CMake.
+  \item[\texttt{sanitize}] Removes attribution trailers from a message. This is the enforcement point of the first rule.
+  \item[\texttt{forge}] Pure parsing of remote URLs (scp-like, \texttt{ssh://}, \texttt{git+ssh://}, \texttt{https://}, \texttt{file://}) into scheme, user, host, port, owner, and path, and the \texttt{host/owner} match key.
+  \item[\texttt{credstore}, \texttt{secrets}] The \texttt{credentials.conf} rules with most-specific matching and atomic saving, and the token file with mode 0600.
+  \item[\texttt{ssh\_identity}] Finds candidate keys from naming conventions and \texttt{\textasciitilde/.ssh/config} and builds the \texttt{core.sshCommand} value.
+  \item[\texttt{resolve}] \texttt{resolveForRepo}: the one function that decides how a repository authenticates. It returns the \texttt{-c} options for Git and a human-readable reason.
+  \item[\texttt{credhelper}] Git's credential-helper protocol \parencite{gitcred}: \texttt{get}, \texttt{store}, \texttt{erase}.
+  \item[\texttt{repo}] Repository queries: current branch, direct submodules, commits ahead, and the check that no unpushed commit carries a foreign trailer.
+  \item[\texttt{commands}, \texttt{keyscmd}] The verbs: commit, fetch and push, and the \texttt{keys} sub-command.
+  \item[\texttt{main.cc}] Usage text, argument parsing, and dispatch.
+\end{description}
+
+\section{Why the Message Goes Through a File}
+The Windows process layer does not quote arguments, so a message with spaces would be split into several arguments. The commit step therefore writes the cleaned message to a temporary file and runs \texttt{git commit -F}. This also makes quotes, percent signs, ampersands, and newlines harmless.
+
+\section{Push Safety}
+In order, a push fetches the remote-tracking branch of the parent, verifies that no unpushed commit of the parent has a foreign trailer, then, for each submodule that has real unpushed commits, fetches, verifies, and pushes it, aborting before the parent if any of them fails. The parent is pushed last. Detached repositories are skipped with a message, because pinned third-party submodules are expected to be detached.
+
+\section{Credential Resolution}
+For an HTTPS remote with a matching rule, Git is run with a per-invocation credential helper that points back to this program. For an SSH remote, the key comes from a matching rule, otherwise from a single convention-named key in \texttt{\textasciitilde/.ssh}, otherwise from nothing. An existing \texttt{core.sshCommand} or a matching \texttt{Host} block in the SSH configuration is never overridden.
+
+\section{Build Tooling}
+\texttt{scripts/} holds a standard-library-only Python zipapp, \texttt{git\_wrapper\_builder.pyz}, that locates the toolchain, configures CMake with Ninja, builds, packages tarballs for several microarchitectures, builds the Arch package, and runs a smoke test. It never invokes a compiler directly.

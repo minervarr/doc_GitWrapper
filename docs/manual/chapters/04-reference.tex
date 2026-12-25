@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Command Reference}\label{ch:ref}
+\section{Commands}
+\begin{description}
+  \item[\texttt{git\_wrapper commit "message"}] Run \texttt{git add -A}, then commit with the forced identity and the cleaned message. If there is nothing to commit it says so and succeeds.
+  \item[\texttt{git\_wrapper push [--force] [--key PATH] [--no-learn]}] Push each submodule that has unpushed commits, then the parent, to \texttt{origin} on the current branch (\texttt{push -u}). \texttt{--force} or \texttt{-f} uses force-with-lease. \texttt{--key} uses and records the given SSH key. \texttt{--no-learn} uses a detected key without saving it.
+  \item[\texttt{git\_wrapper save "message" [--force]}] Commit, then push. If the commit fails, nothing is pushed.
+  \item[\texttt{git\_wrapper keys [list|add|rm|sync|whoami|install]}] Manage keys and tokens (below).
+  \item[\texttt{git\_wrapper help}] Show usage.
+\end{description}
+
+\section{The keys Command}
+\begin{description}
+  \item[\texttt{keys}, \texttt{keys list}] Show the rules with their source lines.
+  \item[\texttt{keys whoami}] Show what the current project and each submodule would use, and why.
+  \item[\texttt{keys add MATCH PATH}] Add an SSH rule.
+  \item[\texttt{keys add MATCH --token}] Ask for a token (input hidden), store it, and add an HTTPS rule.
+  \item[\texttt{keys rm MATCH}] Remove a rule.
+  \item[\texttt{keys sync}] Import every \texttt{IdentityFile} of \texttt{\textasciitilde/.ssh/config}.
+  \item[\texttt{keys install}] Opt in to registering the credential helper globally in Git.
+\end{description}
+
+\section{The Rules File}
+The file \texttt{credentials.conf} lives in \texttt{\textasciitilde/.config/git\_wrapper/} (or under \texttt{\$XDG\_CONFIG\_HOME}) on Linux and in \texttt{\%APPDATA\%\textbackslash git\_wrapper\textbackslash} on Windows; \texttt{GIT\_WRAPPER\_CREDENTIALS} overrides the location. Each line is \texttt{match kind value}:
+\begin{verbatim}
+github.com/minervarr   ssh    ~/.ssh/id_ed25519_minervarr
+codeberg.org           ssh    ~/.ssh/id_ed25519_codeberg
+github.com/minervarr   https  tokens
+\end{verbatim}
+\emph{match} is \texttt{host} or \texttt{host/owner}, with \texttt{*} as a wildcard; the more specific match wins. \emph{kind} is \texttt{ssh} or \texttt{https}. \emph{value} is a key path, \texttt{tokens} (the 0600 token file beside the rules), or \texttt{env:VAR}. The file holds references and never secrets.
+
+\section{Exit Codes}
+\begin{description}
+  \item[0] Success, including ``nothing to commit''.
+  \item[1] A Git operation failed, or a repository is on a detached HEAD.
+  \item[2] Usage error.
+  \item[3] Push aborted because an unpushed commit carries a foreign trailer.
+\end{description}
+
+\section{Changing the Identity}
+Edit \texttt{kName} and \texttt{kEmail} in \texttt{src/config.h} and rebuild.
