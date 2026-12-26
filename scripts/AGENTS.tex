@@ -1,0 +1,230 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Project instructions}\label{project-instructions}
+
+\texttt{git\_wrapper}\textquotesingle s build tooling: a standard-library-only Python zipapp that
+configures, builds, packages and smoke-tests the C++ project at the repository
+root. It replaces \texttt{build\_msvc.ps1}, \texttt{build.sh}, \texttt{smoke\_test.ps1} and
+\texttt{smoke\_test.sh} with one artifact --- \texttt{git\_wrapper\_builder.pyz} --- that runs on
+Windows and Linux alike.
+
+The C++ sources are \textbf{not} this project\textquotesingle s concern. \texttt{../CMakeLists.txt} and
+\texttt{../src/} own the build; this package only drives them. See \texttt{README.md} here for
+usage and \texttt{../docs/USAGE.md} for the manual.
+
+\subsection{Development with uv}\label{development-with-uv}
+
+\texttt{uv} is the dev toolchain (environment, lockfile, running); it is \textbf{dev-only}.
+The shipped artifact stays standard-library-only and is built as a zipapp.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{uv\ sync} --- create/refresh \texttt{.venv} from \texttt{uv.lock}.
+\item
+  \texttt{uv\ run\ \textless{}cmd\textgreater{}} --- run inside the project environment, e.g. \texttt{uv\ run\ pytest} or
+  \texttt{uv\ run\ git-wrapper-build\ build\ -\/-release}.
+\item
+  \texttt{uv\ add\ \textless{}pkg\textgreater{}} / \texttt{uv\ add\ -\/-dev\ \textless{}pkg\textgreater{}} --- add runtime / dev dependencies.
+\item
+  \texttt{uv\ lock} --- refresh \texttt{uv.lock} after editing \texttt{pyproject.toml}.
+\item
+  Commit \texttt{uv.lock}; never commit \texttt{.venv/} (already gitignored).
+\end{itemize}
+
+\subsection{Golden rules}\label{golden-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Standard library only for runtime.} \texttt{{[}project{]}.dependencies} must stay
+  empty: the \texttt{.pyz} has to run on a bare interpreter with no \texttt{pip}, no \texttt{uv} and
+  no network. Dev/test tools (\texttt{pytest}) belong in \texttt{{[}dependency-groups{]}.dev}.
+\item
+  \textbf{\texttt{build\_pyz.py} stays outside the zipapp.} It is the bootstrap that builds
+  the builder --- inside the archive it would be a chicken-and-egg. It must keep
+  working with a plain interpreter, never \texttt{uv}.
+\item
+  \textbf{Never let zipapp write the entry point.} \texttt{zipapp.create\_archive(main=...)}
+  generates \texttt{\textless{}module\textgreater{}.\textless{}fn\textgreater{}()} and discards the return value, so the archive
+  would always exit 0. \texttt{build\_pyz.py} writes its own \texttt{\_\_main\_\_.py} with an
+  explicit \texttt{sys.exit(main())}; \texttt{tests/test\_pyz.py} guards this.
+\item
+  \textbf{\texttt{uv} is never required to \emph{consume} the artifact.} \texttt{Build.bat} and
+  \texttt{build.sh} prefer \texttt{uv} when present and fall back to \texttt{python}/\texttt{py}.
+\item
+  \textbf{Never hand-roll the C++ build.} No bare compiler invocations, ever: every
+  path goes through \texttt{cmake\ -S\ ..\ -B\ \textless{}dir\textgreater{}}. Toolchain and microarch knobs live
+  in \texttt{CMakeLists.txt} and are passed as \texttt{-D} flags.
+\item
+  \textbf{\texttt{../manifest.json} stays the single source of truth for the tool\textquotesingle s
+  version.} Read it (\texttt{paths.version}); never copy the string into Python or
+  docs. The builder\textquotesingle s own \texttt{pyproject.toml} version is unrelated metadata for a
+  thing that is never published.
+\item
+  \textbf{Standard (GIL) interpreter, deliberately.} Nothing here does CPU-bound
+  Python work --- it waits on \texttt{cmake}, \texttt{ninja} and the built binary. The real
+  parallelism is \texttt{ninja\ -j\$(nproc)}, so a free-threaded build (\texttt{3.15t}) would
+  buy nothing and slow startup down. \texttt{.python-version} pins the standard build.
+\item
+  \textbf{Echo before you spawn.} Every command is printed before it runs, and
+  \texttt{-\/-dry-run} prints the exact cmake lines without running anything.
+\end{itemize}
+
+\subsection{Layout}\label{layout}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{src/git\_wrapper\_build/} --- the package (this is what gets zipped)
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{cli.py} --- argparse surface, command resolution, dispatch, exit codes
+  \item
+    \texttt{menu.py} --- interactive arch menu, then build-type menu
+  \item
+    \texttt{prompts.py} --- \texttt{ask}/\texttt{choose} helpers with an injectable \texttt{reader}
+  \item
+    \texttt{variants.py} --- the universal/v3/v4/zen4 table, \texttt{-march} validation, and
+    build-directory suffixes
+  \item
+    \texttt{paths.py} --- repo-root discovery, build directories, \texttt{manifest.json}
+  \item
+    \texttt{toolchain.py} --- locate \texttt{cmake}, \texttt{ninja}, a C++ compiler; job count
+  \item
+    \texttt{msvc.py} --- Windows only: \texttt{vswhere} → \texttt{vcvars64.bat} → environment import
+  \item
+    \texttt{builder.py} --- the only place cmake commands are spelled out
+  \item
+    \texttt{package.py} --- \texttt{tarfile} packaging into \texttt{../dist/linux/}
+  \item
+    \texttt{smoke.py} --- build, then assert \texttt{help} and \texttt{version} exit 0
+  \item
+    \texttt{process.py} --- one subprocess helper (echo, capture, dry run)
+  \item
+    \texttt{ui.py} --- step/note/warn/fail lines, colour on a real terminal
+  \item
+    \texttt{errors.py} --- \texttt{BuildError} (exit 1) and \texttt{UsageError} (exit 2)
+  \end{itemize}
+\item
+  \texttt{tests/} --- unit tests plus fake-\texttt{cmake}/\texttt{ninja}/\texttt{g++} workflow tests; they must
+  run unprivileged and \textbf{must not need cmake, ninja, a compiler, or Windows}
+\item
+  \texttt{build\_pyz.py} --- bootstrap that writes \texttt{git\_wrapper\_builder.pyz} (zipapp)
+\end{itemize}
+
+\subsection{Conventions}\label{conventions}
+
+\begin{itemize}
+\tightlist
+\item
+  Python 3.12+ syntax; \texttt{from\ \_\_future\_\_\ import\ annotations}; type hints; small
+  modules; no circular imports.
+\item
+  Every prompt helper takes \texttt{reader:\ Reader\ =\ input} so the menus are testable
+  without a TTY.
+\item
+  Paths and names are derived in \texttt{paths.py}/\texttt{variants.py}, never inlined at a
+  call site; the four variants stay declarative.
+\item
+  Subprocesses go through \texttt{process.run}/\texttt{run\_checked}; a failed step raises with
+  the tool\textquotesingle s own stderr attached, so cmake\textquotesingle s message is not swallowed.
+\item
+  Exit codes: \texttt{0} success, \texttt{1} a step failed, \texttt{2} the command line was wrong,
+  \texttt{130} interrupted.
+\end{itemize}
+
+\subsection{Verification}\label{verification}
+
+\begin{itemize}
+\tightlist
+\item
+  Tests: \texttt{uv\ run\ pytest}. Single test:
+  \texttt{uv\ run\ pytest\ tests/test\_variants.py::test\_arch\_suffix\_matches\_the\_old\_build\_script}.
+\item
+  Formatting and types: \texttt{uv\ format\ -\/-check} and \texttt{uv\ check} (uv provisions ruff
+  and ty; there is nothing to install).
+\item
+  A real compiler is not needed for the test suite --- \texttt{tests/test\_workflow.py}
+  runs the whole flow against fake tools that record their arguments.
+\item
+  Before release: \texttt{uv\ run\ python\ build\_pyz.py\ -\/-force}, then on a clean
+  interpreter \texttt{python\ git\_wrapper\_builder.pyz\ -\/-help} and
+  \texttt{python\ git\_wrapper\_builder.pyz\ smoke} (the latter does need a toolchain).
+\item
+  No toolchain on the machine? \texttt{python\ git\_wrapper\_builder.pyz\ build\ -\/-dry-run}
+  still prints the exact commands.
+\end{itemize}
+
+\subsection{Version control}\label{version-control}
+
+Commits in this repository go through \texttt{git\_wrapper}, which forces the identity
+to \texttt{nava\ \textless{}nava@noreply.com\textgreater{}} for both author and committer and strips
+\texttt{Co-Authored-By:} / tool-generated trailers. Do not add them.
+
+\begin{itemize}
+\tightlist
+\item
+  Linux: \texttt{../build/linux/git\_wrapper\ commit\ "\textless{}message\textgreater{}"}
+\item
+  Windows: \texttt{..\textbackslash{}build\textbackslash{}windows\textbackslash{}git\_wrapper.exe\ commit\ "\textless{}message\textgreater{}"}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,307 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{CLAUDE.md}\label{claudemd}
+
+\begin{quote}
+LAYOUT (updated 2026-12-26). git\_wrapper is three sibling repositories, none inside another. The command line is the whole program, so \texttt{src\_GitWrapper} keeps all of it (see its \texttt{ESSENCE.tex}):
+\texttt{src\_GitWrapper} = \texttt{CMakeLists.txt}, \texttt{manifest.json}, \texttt{LICENSE}, \texttt{ESSENCE.tex}, \texttt{src/} (including the OS layer \texttt{src/platform/\{linux,windows\}}). Nothing else.
+\texttt{test\_GitWrapper} = top-level CMake that builds the program and \texttt{git\_wrapper\_tests} (\texttt{tests/forge\_test.cc}), the Python build tooling \texttt{scripts/} (Build.bat, build.sh, build\_pyz.py, pyproject.toml, uv.lock, \texttt{scripts/src/git\_wrapper\_build/}), its pytest suite \texttt{builder\_tests/} (112 tests, old \texttt{scripts/tests/}) and \texttt{packaging/arch/PKGBUILD}.
+\texttt{doc\_GitWrapper} (this one) = README.md, AGENTS.md/CLAUDE.md, \texttt{docs/} (USAGE, ROADMAP, LaTeX manual), \texttt{scripts/README.md}, \texttt{scripts/AGENTS.md}.
+Every \texttt{scripts/...} and \texttt{packaging/...} path in the text below now lives in \texttt{test\_GitWrapper/}; \texttt{tests/}, \texttt{scripts/tests/} and \texttt{docs/} are old single-repo paths. The build output of the scripts goes to \texttt{src\_GitWrapper/build/} (ignored).
+Build the program: \texttt{cmake\ -S\ ../src\_GitWrapper\ -B\ build\ -G\ Ninja} (or \texttt{test\_GitWrapper/scripts/build.sh}). Build + run all tests: \texttt{cmake\ -S\ ../test\_GitWrapper\ -B\ build\ -G\ Ninja\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}. Variables: \texttt{GW\_SRC\_DIR}, \texttt{GW\_DOC\_DIR}. There is no LICENSE file in the original; \texttt{src\_GitWrapper/LICENSE} is AGPL-3.0.
+\end{quote}
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+\subsection{What this is}\label{what-this-is}
+
+\texttt{git\_wrapper} is a cross-platform (Windows + Linux) C++ CLI (split across
+\texttt{src/}) that wraps \texttt{git\ commit}/\texttt{git\ push} to make several mistakes
+structurally impossible:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Foreign identity on commits.} Every commit is forced to author+committer
+  \texttt{nava\ \textless{}nava@noreply.com\textgreater{}} via \texttt{-c\ user.name=} / \texttt{-c\ user.email=}, and the
+  message is scrubbed of any \texttt{Co-Authored-By:}, \texttt{Claude-Session:}, "Generated
+  with \ldots{} Claude" line, or 🤖 emoji line before it ever reaches git.
+\item
+  \textbf{Wrong push order with submodules.} \texttt{push} pushes every submodule that has
+  unpushed commits \emph{before} the parent repo, so a fresh clone never ends up
+  with the parent\textquotesingle s gitlink pointing at a submodule commit the remote doesn\textquotesingle t
+  have yet.
+\item
+  \textbf{Wrong key/token for a remote.} \texttt{push}/\texttt{save} resolve the ssh key or https
+  credential per remote (parent \emph{and} each submodule) from a small rules file,
+  learning an unambiguous first-seen key automatically --- see
+  \hyperref[per-remote-credentials]{Per-remote credentials}.
+\end{enumerate}
+
+The build tooling lives in \texttt{scripts/} as a standard-library-only Python zipapp
+(\texttt{scripts/git\_wrapper\_builder.pyz}) with its own test suite --- see
+\href{scripts/AGENTS.md}{\texttt{scripts/AGENTS.md}} for its rules. There is no CI config.
+
+\subsection{Build}\label{build}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{scripts\textbackslash{}Build.bat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/build.sh}
+\end{Highlighting}
+\end{Shaded}
+
+Both are thin shims that build \texttt{scripts/git\_wrapper\_builder.pyz} (if needed) and
+run it. The builder locates the toolchain, configures CMake with Ninja, and
+builds. On Windows it imports \texttt{vcvars64.bat} --- found via \texttt{vswhere} --- so \texttt{cmake}
+can see \texttt{cl.exe}; the ninja default is \texttt{C:\textbackslash{}PPProgam\textbackslash{}ninja\_win\textbackslash{}bin\textbackslash{}ninja.exe}
+(override with \texttt{\$GIT\_WRAPPER\_NINJA} or \texttt{-\/-ninja}). Outputs are
+\texttt{build/windows/git\_wrapper.exe} and \texttt{build/linux/git\_wrapper}. Requires VS Build
+Tools ("Desktop development with C++") or \texttt{cmake} + \texttt{ninja} + a C++ compiler,
+plus \texttt{git} on \texttt{PATH}.
+
+Run it with no arguments for a menu (microarchitecture, then build type), or
+with a command: \texttt{build\ {[}-\/-release\textbar{}-\/-debug{]}\ {[}-\/-arch\ NAME{]}}, \texttt{all}, \texttt{package}
+(universal/v3/v4/zen4 tarballs in \texttt{dist/linux/}), \texttt{aur} (Arch \texttt{.pkg.tar.zst} in
+\texttt{dist/linux/} via \texttt{packaging/arch/PKGBUILD}; Linux/Arch only, never installs), \texttt{smoke}. \texttt{-\/-dry-run} prints the
+exact cmake commands and runs nothing, so it works with no toolchain installed.
+See \href{scripts/README.md}{\texttt{scripts/README.md}}.
+
+Builder tests: \texttt{cd\ scripts\ \&\&\ uv\ run\ pytest} (no toolchain needed --- the workflow
+tests use fake tools). Formatting and types: \texttt{uv\ format\ -\/-check} and \texttt{uv\ check},
+also from \texttt{scripts/}. \texttt{uv} is the dev toolchain only; the \texttt{.pyz} itself needs
+Python 3.12+ and nothing else.
+
+\subsection{Architecture}\label{architecture}
+
+Source lives in \texttt{src/}, one file per concern, wired together via \texttt{CMakeLists.txt}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{config.h}} --- \texttt{kName}/\texttt{kEmail} identity constants, the single place to
+  change the forced commit identity.
+\item
+  \textbf{\texttt{util.h}/\texttt{.cc}} --- \texttt{toLower}, \texttt{trim}, \texttt{shellQuote} (safe POSIX-shell quoting
+  for the values we hand git), \texttt{globMatch} (the \texttt{*}/\texttt{?} matcher used by the
+  credential rules).
+\item
+  \textbf{\texttt{process.h}} --- the portable process interface: \texttt{git()} (spawn, no shell,
+  for anything that mutates state: \texttt{add}, \texttt{commit}, \texttt{push}, \texttt{fetch}),
+  \texttt{gitCapture()} (capture stdout, for read-only queries), \texttt{tempMessageFilePath()},
+  \texttt{homeDir()}/\texttt{configDir()}/\texttt{pathExists()}/\texttt{makeDirs()}/\texttt{restrictFilePerms()}
+  (per-user config + secret storage), \texttt{selfExePath()} (the credential helper
+  points git back at this binary), \texttt{readSecret()} (hidden token input),
+  \texttt{toSshPath()}, and \texttt{ctxPrefix()} (trivial string formatting, defined inline
+  since it\textquotesingle s identical on every platform). Two implementations, chosen by
+  \texttt{CMakeLists.txt} via \texttt{if(WIN32)}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{\texttt{platform/windows/process\_win.cc}} --- \texttt{\_spawnvp}, \texttt{\_popen}/\texttt{\_pclose},
+    \texttt{\%TEMP\%}/\texttt{\%TMP\%}, \texttt{\%USERPROFILE\%}/\texttt{\%APPDATA\%}, backslash paths.
+  \item
+    \textbf{\texttt{platform/linux/process\_posix.cc}} --- \texttt{fork}/\texttt{execvp}/\texttt{waitpid},
+    \texttt{popen}/\texttt{pclose}, \texttt{\$TMPDIR}/\texttt{/tmp}, \texttt{\$HOME}/\texttt{\$XDG\_CONFIG\_HOME}, forward-slash
+    paths.
+  \end{itemize}
+\item
+  \textbf{\texttt{sanitize.h}/\texttt{.cc}} --- strips trailer/attribution lines from a commit
+  message. This is the enforcement point for rule \#1; extend the line-filter
+  here if a new unwanted trailer pattern shows up.
+\item
+  \textbf{\texttt{forge.h}/\texttt{.cc}} --- pure remote-URL parsing (scp-like, \texttt{ssh://{[}user@{]}host{[}:port{]}},
+  \texttt{git+ssh://}, \texttt{https://}, \texttt{file://}, Windows drive-letter guard) into
+  \texttt{\{scheme,user,host,port,owner,path\}} and the \texttt{host/owner} match key.
+\item
+  \textbf{\texttt{credstore.h}/\texttt{.cc}} --- the \texttt{credentials.conf} rules (match/kind/value),
+  most-specific matching (\texttt{host/owner} then \texttt{host}, globs allowed), atomic save.
+\item
+  \textbf{\texttt{secrets.h}/\texttt{.cc}} --- the \texttt{0600} token file, keyed by \texttt{host/owner}.
+\item
+  \textbf{\texttt{ssh\_identity.h}/\texttt{.cc}} --- candidate discovery from \texttt{\textasciitilde{}/.ssh} naming
+  conventions and \texttt{\textasciitilde{}/.ssh/config}, and construction of \texttt{core.sshCommand}.
+\item
+  \textbf{\texttt{resolve.h}/\texttt{.cc}} --- \texttt{resolveForRepo(dir,\ store,\ opt)}: the one function
+  that decides how a repo authenticates, returning the \texttt{-c\ …} argv fragment plus
+  a human-readable reason. Used by \texttt{doPush} and by \texttt{keys\ whoami}.
+\item
+  \textbf{\texttt{credhelper.h}/\texttt{.cc}} --- git\textquotesingle s credential-helper protocol
+  (\texttt{get}/\texttt{store}/\texttt{erase}) over stdin/stdout; also the https auto-learn point.
+\item
+  \textbf{\texttt{repo.h}/\texttt{.cc}} --- repo introspection built on \texttt{process.h}:
+  \texttt{currentBranch}, \texttt{submodulePaths} (direct/non-recursive submodules only ---
+  nested third-party submodules are intentionally not touched),
+  \texttt{commitsAhead}, \texttt{verifyNoTrailers} (blocks pushing any commit that slipped
+  through with a foreign trailer, e.g. one made with plain \texttt{git} outside this
+  wrapper).
+\item
+  \textbf{\texttt{commands.h}/\texttt{.cc}} --- \texttt{doCommit}, \texttt{fetchRepo}/\texttt{pushRepo}, \texttt{doPush}.
+\item
+  \textbf{\texttt{keyscmd.h}/\texttt{.cc}} --- the \texttt{keys} subcommand (list/add/rm/sync/whoami/install).
+\item
+  \textbf{\texttt{main.cc}} --- \texttt{usage()} + \texttt{main()}, arg parsing and dispatch to the verbs
+  (\texttt{commit}, \texttt{push}, \texttt{save}, \texttt{keys}, and the internal \texttt{credential}).
+\end{itemize}
+
+\subsubsection{Why a temp file for commit messages}\label{why-a-temp-file-for-commit-messages}
+
+Windows\textquotesingle{} process-spawn layer does not quote arguments, so a message with
+spaces would be shattered into pathspecs if passed as an argv string. \texttt{doCommit}
+writes the sanitized message to a temp file and commits with \texttt{git\ commit\ -F}
+instead --- this also makes shell metacharacters (\texttt{\&}, \texttt{\%}, quotes, newlines)
+non-issues.
+
+\subsubsection{\texorpdfstring{Push safety invariants (\texttt{doPush})}{Push safety invariants (doPush)}}\label{push-safety-invariants-dopush}
+
+In order: fetch the parent\textquotesingle s remote-tracking ref (keeps \texttt{-\/-force-with-lease}
+and the ahead-check from acting on stale info) → \texttt{verifyNoTrailers} on the
+parent → for each submodule with actual unpushed commits, fetch + verify +
+push it, aborting immediately (before touching the parent) if any submodule
+push fails → push the parent last. Detached-HEAD repos/submodules are skipped
+with a message rather than treated as errors, since pinned third-party
+submodules are expected to be detached.
+
+\subsubsection{Per-remote credentials}\label{per-remote-credentials}
+
+\texttt{doPush} calls \texttt{resolveForRepo} for the parent and every submodule, splicing the
+returned \texttt{-c\ …} options into the \texttt{fetch}/\texttt{push} argv (so two repos under one
+parent can use different keys). Resolution is deliberately conservative:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{HTTPS} with a matching \texttt{https} rule → \texttt{-c\ credential.helper=} (reset) then
+  \texttt{-c\ credential.helper=!\textless{}self\textgreater{}\ credential} and \texttt{credential.useHttpPath=true}.
+  The helper (\texttt{credhelper.cc}) answers git\textquotesingle s \texttt{get}/\texttt{store}/\texttt{erase} in-process,
+  reading tokens from the \texttt{0600} \texttt{tokens} file (or \texttt{env:VAR}). A \texttt{store} call
+  auto-learns the token.
+\item
+  \textbf{SSH} → \texttt{-c\ core.sshCommand=ssh\ -i\ \textquotesingle{}\textless{}key\textgreater{}\textquotesingle{}\ -o\ IdentitiesOnly=yes}, where the
+  key comes from: a \texttt{credentials.conf} rule \textgreater{} an unambiguous convention key in
+  \texttt{\textasciitilde{}/.ssh} (recorded automatically, \texttt{-\/-no-learn} opts out) \textgreater{} nothing. A repo\textquotesingle s
+  existing \texttt{core.sshCommand} or a matching \texttt{\textasciitilde{}/.ssh/config} Host block is never
+  overridden; several convention candidates means "refuse to guess".
+\end{itemize}
+
+\texttt{keys\ whoami} runs the same resolution read-only and prints why. Rules live in
+\texttt{\textless{}configDir\textgreater{}/credentials.conf}; override their location with
+\texttt{GIT\_WRAPPER\_CREDENTIALS} (handy for tests).
+
+\subsubsection{Tests}\label{tests}
+
+The pure logic (URL parsing, rule matching, quoting) is covered by
+\texttt{tests/forge\_test.cc}, built as \texttt{git\_wrapper\_tests} and run with
+\texttt{ctest\ -\/-test-dir\ \textless{}build\ dir\textgreater{}}. It needs no toolchain or network.
+
+\subsubsection{Exit codes}\label{exit-codes}
+
+\texttt{0} success (including "nothing to commit"), \texttt{1} a git operation failed or
+detached HEAD, \texttt{2} usage error, \texttt{3} push aborted due to a foreign trailer on
+an unpushed commit.
+
+\subsection{Changing the forced identity}\label{changing-the-forced-identity}
+
+Edit \texttt{kName}/\texttt{kEmail} in \texttt{src/config.h}, then rebuild with \texttt{scripts\textbackslash{}Build.bat}.
+
+\end{document}

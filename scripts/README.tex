@@ -1,0 +1,286 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{git\_wrapper build tooling}\label{git_wrapper-build-tooling}
+
+One artifact that builds \texttt{git\_wrapper} on Windows and Linux:
+\texttt{git\_wrapper\_builder.pyz}. It replaces \texttt{build\_msvc.ps1}, \texttt{build.sh},
+\texttt{smoke\_test.ps1} and \texttt{smoke\_test.sh} --- same behaviour, one code path, and the
+microarchitecture menu now exists on both platforms.
+
+Why Python: the C++ side is a handful of files, but the \emph{build} side was four
+scripts in two shells repeating the same three steps (check toolchain →
+configure → build). Collapsed into a standard-library-only package, there is
+one place to fix a bug, one place to add a variant, and one file to hand
+someone.
+
+\subsection{Quick start}\label{quick-start}
+
+Windows --- double-click, or from a terminal:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{scripts\textbackslash{}Build.bat}
+\end{Highlighting}
+\end{Shaded}
+
+Linux:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/build.sh}
+\end{Highlighting}
+\end{Shaded}
+
+Both prefer \texttt{uv} when it is installed (uv can fetch its own Python), fall back
+to \texttt{python3}/\texttt{py}, build \texttt{git\_wrapper\_builder.pyz} if it is missing, then run it
+with no arguments --- which opens the menu. Non-interactive use:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ git\_wrapper\_builder.pyz build }\AttributeTok{{-}{-}release}
+\ExtensionTok{python}\NormalTok{ git\_wrapper\_builder.pyz package}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{The menu}\label{the-menu}
+
+\begin{verbatim}
+Select microarchitecture target:
+  [1] universal — portable generic x86-64 baseline (default)
+  [2] native    — tuned to this exact CPU (-march=native)
+  [3] custom    — enter a specific -march value (v2/v3/v4/znver4/...)
+  [4] all       — build universal/v3/v4/zen4 in one pass
+  [5] packages  — Arch .pkg.tar.zst via makepkg (pushed main)
+
+Select build type:
+  [1] Release — optimised, the one you ship (default)
+  [2] Debug   — asserts and symbols, unpackaged
+\end{verbatim}
+
+The answers are exactly the flag values below, so the menu is a convenience over
+the CLI and not a second code path. Under MSVC the microarch question is skipped:
+\texttt{GIT\_WRAPPER\_ARCH\_LEVEL} is a GCC/Clang flag that CMake ignores, and the menu
+says so instead of offering a choice that would silently do nothing.
+
+\subsection{Commands}\label{commands}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+command & does & output \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\emph{(no args)} & menu when stdin is a terminal; portable Release otherwise & see below \\
+\texttt{build} & one variant, Release & \texttt{build/linux/git\_wrapper} \\
+\texttt{build\ -\/-debug} & one variant, Debug & \texttt{build/linux\_debug/git\_wrapper} \\
+\texttt{build\ -\/-arch\ v3} & one variant, \texttt{-march=x86-64-v3} & \texttt{build/linux\_custom-v3/git\_wrapper} \\
+\texttt{build\ -\/-arch\ native} & \texttt{-march=native} & \texttt{build/linux\_native/git\_wrapper} \\
+\texttt{all} & all four variants, no tarballs & \texttt{build/linux\_share/\textless{}variant\textgreater{}/git\_wrapper} \\
+\texttt{package} & all four variants + tarballs & \texttt{dist/linux/git\_wrapper-linux-\textless{}variant\textgreater{}.tar.gz} \\
+\texttt{aur\ {[}-\/-clean{]}} & Arch package via \texttt{makepkg\ -f} on \texttt{packaging/arch/PKGBUILD} (clones pushed \texttt{main}; builds only, never installs) & \texttt{dist/linux/*.pkg.tar.zst} \\
+\texttt{smoke} & build, then assert \texttt{help}/\texttt{version} exit 0 & --- \\
+\texttt{menu} & the menu explicitly (needs a terminal) & depends on the answers \\
+\end{longtable}
+}
+
+Other flags: \texttt{-\/-release} / \texttt{-\/-debug}, \texttt{-\/-ninja\ \textless{}path\textgreater{}}, \texttt{-\/-dry-run} (print the
+exact cmake commands and run nothing --- it works with no toolchain installed at
+all), \texttt{-\/-version} (from \texttt{../manifest.json}). Extra CMake cache entries pass
+through after \texttt{-\/-}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ git\_wrapper\_builder.pyz build }\AttributeTok{{-}{-}} \AttributeTok{{-}DCMAKE\_CXX\_FLAGS}\OperatorTok{=}\NormalTok{{-}flto}
+\end{Highlighting}
+\end{Shaded}
+
+Windows always configures \texttt{build/windows} (\texttt{build/windows\_debug} for
+\texttt{-\/-debug}) and produces \texttt{git\_wrapper.exe}. \texttt{all} and \texttt{package} are Linux-only,
+because the four variants are compiler flags MSVC does not have.
+
+\texttt{package} refuses to produce a Debug tarball: a Debug build is useful locally
+and nothing you hand someone.
+
+\subsection{Development}\label{development}
+
+\texttt{uv} is the dev toolchain; it is dev-only, and the artifact never needs it.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{uv}\NormalTok{ sync                              }\CommentTok{\# .venv from uv.lock (fetches Python 3.15 if absent)}
+\ExtensionTok{uv}\NormalTok{ run git{-}wrapper{-}build             }\CommentTok{\# the menu}
+\ExtensionTok{uv}\NormalTok{ run pytest                        }\CommentTok{\# unit tests, no toolchain required}
+\ExtensionTok{uv}\NormalTok{ format }\AttributeTok{{-}{-}check} \KeywordTok{\&\&} \ExtensionTok{uv}\NormalTok{ check        }\CommentTok{\# formatting + types (both provisioned by uv)}
+\ExtensionTok{uv}\NormalTok{ run python build\_pyz.py           }\CommentTok{\# {-}\textgreater{} git\_wrapper\_builder.pyz}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{.python-version} pins the dev interpreter (3.15) while \texttt{requires-python\ =\ "\textgreater{}=3.12"} is the floor the \texttt{.pyz} promises to run on, so the artifact stays
+usable with an older system Python. The interpreter is the standard build, not
+free-threaded: this package only spawns subprocesses, so the GIL is not in the
+picture --- \texttt{ninja\ -j\$(nproc)} is where the parallelism lives.
+
+\subsection{Layout}\label{layout}
+
+\begin{verbatim}
+Build.bat / build.sh          thin entry shims (prefer uv, then python)
+build_pyz.py                  bootstrap: zips the package into the .pyz
+pyproject.toml / uv.lock      uv dev toolchain; runtime dependencies are empty
+.python-version               dev interpreter pin
+src/git_wrapper_build/        the package that goes into the .pyz
+tests/                        unit + fake-toolchain tests (no cmake/ninja needed)
+git_wrapper_builder.pyz       build output, gitignored
+\end{verbatim}
+
+Inside the package: \texttt{cli.py} (flags and dispatch), \texttt{menu.py}/\texttt{prompts.py} (the
+interactive bits), \texttt{variants.py} (arch table), \texttt{paths.py} (repo root, build
+directories, manifest), \texttt{toolchain.py} (\texttt{cmake}/\texttt{ninja}/compiler discovery),
+\texttt{msvc.py} (Windows \texttt{vcvars64.bat} import), \texttt{builder.py} (the cmake commands),
+\texttt{package.py} (tarballs), \texttt{smoke.py}, \texttt{ui.py}, \texttt{process.py}.
+
+\subsection{Requirements}\label{requirements}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{uv} (recommended) or Python 3.12+ on \texttt{PATH}.
+\item
+  \texttt{cmake}, \texttt{ninja}, and \texttt{g++}/\texttt{clang++} (Linux), or Visual Studio Build Tools
+  with \textbf{Desktop development with C++} (Windows).
+\item
+  \texttt{git} on \texttt{PATH}.
+\end{itemize}
+
+Windows finds \texttt{vcvars64.bat} through \texttt{vswhere}, so any VS 2019+/2022 install
+with the C++ tools works --- no hardcoded installation path except the 2022 Build
+Tools fallback. Ninja defaults to \texttt{C:\textbackslash{}PPProgam\textbackslash{}ninja\_win\textbackslash{}bin\textbackslash{}ninja.exe};
+override it with \texttt{GIT\_WRAPPER\_NINJA} or \texttt{-\/-ninja\ \textless{}path\textgreater{}} if yours lives
+elsewhere.
+
+\subsection{Migrating from the shell scripts}\label{migrating-from-the-shell-scripts}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+old & new \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{scripts\textbackslash{}Build.bat} → \texttt{build\_msvc.ps1} & \texttt{scripts\textbackslash{}Build.bat} (→ \texttt{git\_wrapper\_builder.pyz\ build}) \\
+\texttt{./scripts/build.sh} & \texttt{./scripts/build.sh} (shim) or \texttt{python\ git\_wrapper\_builder.pyz} \\
+\texttt{./scripts/build.sh\ -\/-share} & \texttt{python\ git\_wrapper\_builder.pyz\ package} \\
+\texttt{./scripts/build.sh\ -\/-debug} & \texttt{python\ git\_wrapper\_builder.pyz\ build\ -\/-debug} \\
+\texttt{./scripts/smoke\_test.sh} / \texttt{smoke\_test.ps1} & \texttt{python\ git\_wrapper\_builder.pyz\ smoke} \\
+\end{longtable}
+}
+
+\end{document}
