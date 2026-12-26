@@ -5,8 +5,8 @@
 \section*{git-wrapper: repository structure}
 Every project has three repositories: source (code and license only), tests and documentation.
 \begin{itemize}
-\item \texttt{src_GitWrapper}: main source (portable code and the default Linux build);
-\item \texttt{test_GitWrapper}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_GitWrapper}: documentation.
+\item \texttt{src\_GitWrapper}: the whole program (the command line is the product): \texttt{src/}, \texttt{CMakeLists.txt}, \texttt{manifest.json}, \texttt{LICENSE}, \texttt{ESSENCE.tex}. Linux and Windows share the tree (\texttt{src/platform});
+\item \texttt{test\_GitWrapper}: unit tests, the Python build tooling (\texttt{scripts/}), its pytest suite (\texttt{builder\_tests/}) and the Arch package recipe (\texttt{packaging/arch/});
+\item \texttt{doc\_GitWrapper}: documentation.
 \end{itemize}
 \end{document}

@@ -17,6 +17,8 @@ mistakes that already cost a history rewrite:
 
 ## Build
 
+(The scripts below live in the `test_GitWrapper` repository, sibling of `src_GitWrapper`; they build the program in `src_GitWrapper`.)
+
 ```bat
 scripts\Build.bat    :: Windows: vcvars64 -> Ninja -> cl, produces build\windows\git_wrapper.exe
 ```

@@ -1,12 +1,11 @@
 # CLAUDE.md
 
-> SPLIT LAYOUT (2026-12-25). git_wrapper is now three sibling repositories, none inside another:
-> `src_GitWrapper` (CMakeLists.txt, manifest.json, `src/`, `packaging/arch/`, `scripts/` build tooling: Build.bat, build.sh, build_pyz.py, pyproject.toml, uv.lock, `scripts/src/git_wrapper_build/`),
-> `test_GitWrapper` (top-level CMakeLists that builds the program and `git_wrapper_tests`; `tests/forge_test.cc`; `builder_tests/` = the old `scripts/tests/`),
-> `doc_GitWrapper` (this one: README.md, AGENTS.md/CLAUDE.md, `docs/` = USAGE, ROADMAP, LaTeX manual, `scripts/README.md`, `scripts/AGENTS.md`).
-> Old path -> new repo: `src/ CMakeLists.txt manifest.json packaging/ scripts/{build.sh,Build.bat,build_pyz.py,pyproject.toml,src/}` -> src_GitWrapper; `tests/` -> test_GitWrapper/tests; `scripts/tests/` -> test_GitWrapper/builder_tests; `docs/ README.md scripts/README.md scripts/AGENTS.md` -> here (same relative paths).
-> Build the program: `cmake -S ../src_GitWrapper -B build` (or `src_GitWrapper/scripts/build.sh`). Build + run all tests: `cmake -S ../test_GitWrapper -B build && cmake --build build && ctest --test-dir build`. Variables: `GW_SRC_DIR`, `GW_DOC_DIR`.
-> The paths below that say `tests/`, `scripts/tests/` or `docs/` are the OLD single-repo paths. There is no LICENSE file in the original and none was invented.
+> LAYOUT (updated 2026-12-26). git_wrapper is three sibling repositories, none inside another. The command line is the whole program, so `src_GitWrapper` keeps all of it (see its `ESSENCE.tex`):
+> `src_GitWrapper` = `CMakeLists.txt`, `manifest.json`, `LICENSE`, `ESSENCE.tex`, `src/` (including the OS layer `src/platform/{linux,windows}`). Nothing else.
+> `test_GitWrapper` = top-level CMake that builds the program and `git_wrapper_tests` (`tests/forge_test.cc`), the Python build tooling `scripts/` (Build.bat, build.sh, build_pyz.py, pyproject.toml, uv.lock, `scripts/src/git_wrapper_build/`), its pytest suite `builder_tests/` (112 tests, old `scripts/tests/`) and `packaging/arch/PKGBUILD`.
+> `doc_GitWrapper` (this one) = README.md, AGENTS.md/CLAUDE.md, `docs/` (USAGE, ROADMAP, LaTeX manual), `scripts/README.md`, `scripts/AGENTS.md`.
+> Every `scripts/...` and `packaging/...` path in the text below now lives in `test_GitWrapper/`; `tests/`, `scripts/tests/` and `docs/` are old single-repo paths. The build output of the scripts goes to `src_GitWrapper/build/` (ignored).
+> Build the program: `cmake -S ../src_GitWrapper -B build -G Ninja` (or `test_GitWrapper/scripts/build.sh`). Build + run all tests: `cmake -S ../test_GitWrapper -B build -G Ninja && cmake --build build && ctest --test-dir build`. Variables: `GW_SRC_DIR`, `GW_DOC_DIR`. There is no LICENSE file in the original; `src_GitWrapper/LICENSE` is AGPL-3.0.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
