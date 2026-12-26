@@ -21,7 +21,7 @@ The \texttt{v4} and \texttt{zen4} variants trap on processors that lack those in
 \section{Test}
 The C++ tests cover the pure logic: URL parsing, rule matching, quoting, and message sanitizing. They build as \texttt{git\_wrapper\_tests} and run with \texttt{ctest --test-dir BUILD}; at the time of writing there are 43 checks. The builder has its own suite of 112 tests, which uses fake tools and needs no compiler:
 \begin{verbatim}
-cd test-git-wrapper/builder_tests && uv run --project ../../src-git-wrapper/scripts pytest
+cd test_GitWrapper/builder_tests && uv run --project ../../src_GitWrapper/scripts pytest
 \end{verbatim}
 (In the split layout the C++ tests and the builder tests live in the sibling repository \texttt{test\_GitWrapper}; configuring it with CMake builds the program and registers \texttt{git\_wrapper\_tests} and, when pytest is available, \texttt{git\_wrapper\_builder\_pytest}.)
 Formatting and types are checked with \texttt{uv format --check} and \texttt{uv check}.

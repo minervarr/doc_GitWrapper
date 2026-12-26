@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 > SPLIT LAYOUT (2026-12-25). git_wrapper is now three sibling repositories, none inside another:
-> `src-git-wrapper` (CMakeLists.txt, manifest.json, `src/`, `packaging/arch/`, `scripts/` build tooling: Build.bat, build.sh, build_pyz.py, pyproject.toml, uv.lock, `scripts/src/git_wrapper_build/`),
-> `test-git-wrapper` (top-level CMakeLists that builds the program and `git_wrapper_tests`; `tests/forge_test.cc`; `builder_tests/` = the old `scripts/tests/`),
-> `doc-git-wrapper` (this one: README.md, AGENTS.md/CLAUDE.md, `docs/` = USAGE, ROADMAP, LaTeX manual, `scripts/README.md`, `scripts/AGENTS.md`).
-> Old path -> new repo: `src/ CMakeLists.txt manifest.json packaging/ scripts/{build.sh,Build.bat,build_pyz.py,pyproject.toml,src/}` -> src-git-wrapper; `tests/` -> test-git-wrapper/tests; `scripts/tests/` -> test-git-wrapper/builder_tests; `docs/ README.md scripts/README.md scripts/AGENTS.md` -> here (same relative paths).
-> Build the program: `cmake -S ../src-git-wrapper -B build` (or `src-git-wrapper/scripts/build.sh`). Build + run all tests: `cmake -S ../test-git-wrapper -B build && cmake --build build && ctest --test-dir build`. Variables: `GW_SRC_DIR`, `GW_DOC_DIR`.
+> `src_GitWrapper` (CMakeLists.txt, manifest.json, `src/`, `packaging/arch/`, `scripts/` build tooling: Build.bat, build.sh, build_pyz.py, pyproject.toml, uv.lock, `scripts/src/git_wrapper_build/`),
+> `test_GitWrapper` (top-level CMakeLists that builds the program and `git_wrapper_tests`; `tests/forge_test.cc`; `builder_tests/` = the old `scripts/tests/`),
+> `doc_GitWrapper` (this one: README.md, AGENTS.md/CLAUDE.md, `docs/` = USAGE, ROADMAP, LaTeX manual, `scripts/README.md`, `scripts/AGENTS.md`).
+> Old path -> new repo: `src/ CMakeLists.txt manifest.json packaging/ scripts/{build.sh,Build.bat,build_pyz.py,pyproject.toml,src/}` -> src_GitWrapper; `tests/` -> test_GitWrapper/tests; `scripts/tests/` -> test_GitWrapper/builder_tests; `docs/ README.md scripts/README.md scripts/AGENTS.md` -> here (same relative paths).
+> Build the program: `cmake -S ../src_GitWrapper -B build` (or `src_GitWrapper/scripts/build.sh`). Build + run all tests: `cmake -S ../test_GitWrapper -B build && cmake --build build && ctest --test-dir build`. Variables: `GW_SRC_DIR`, `GW_DOC_DIR`.
 > The paths below that say `tests/`, `scripts/tests/` or `docs/` are the OLD single-repo paths. There is no LICENSE file in the original and none was invented.
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
