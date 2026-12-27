@@ -1,0 +1,47 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{GitWrapper: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION git_wrapper (git_Wrapper) -> src_GitWrapper / doc_GitWrapper / test_GitWrapper   (2026-12-25)
+Origen (solo lectura): ~/code/minervarr/git_Wrapper (83 ficheros versionados). Nada tocado ahi; el git_wrapper de /usr/bin ni se modifico ni se reinstalo (se uso para los 3 commits).
+Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_GitWrapper, cada uno git init -b main + 1 commit "initial import" (autor nava, sin trailers, sin remoto, sin push). Sin submodulos ni copias.
+
+1. ARBOL Y CONTEOS
+src_GitWrapper  (56 ficheros)  .editorconfig .gitignore CMakeLists.txt manifest.json src/(28: fuentes C++, platform/linux y windows, version.h.in) packaging/arch/(PKGBUILD, .gitignore) scripts/(22: Build.bat build.sh build_pyz.py pyproject.toml uv.lock .python-version src/git_wrapper_build/ = herramienta de compilacion en Python)
+doc_GitWrapper  (17 ficheros)  README.md AGENTS.md CLAUDE.md(enlace simbolico a AGENTS.md) docs/(USAGE.md ROADMAP.md manual/ LaTeX: main.tex 6 capitulos refs.bib latexmkrc) scripts/(README.md AGENTS.md) .gitignore
+test_GitWrapper (14 ficheros)  CMakeLists.txt .gitignore tests/forge_test.cc builder_tests/(10: los 9 test_*.py de scripts/tests + conftest.py + pytest.ini)
+
+2. DECISIONES
+- Binario versionado: el original NO versiona ningun binario (git_wrapper, .pyz, build/, dist/ estan en .gitignore; solo estaban en el disco). Ningun binario entra en ningun repo.
+- LICENSE: el original NO tiene LICENSE. No se invento ninguna (el PKGBUILD dice license=('custom')).
+- Herramienta de compilacion (scripts/: build.sh, Build.bat, build_pyz.py, paquete Python) -> src_ (es lo que compila/empaqueta el programa). Sus README.md y AGENTS.md -> doc_ (misma ruta relativa scripts/). Sus tests (scripts/tests) -> test_/builder_tests.
+- src CMakeLists: quitados el ejecutable git_wrapper_tests y enable_testing; CMAKE_SOURCE_DIR/CMAKE_BINARY_DIR -> CMAKE_CURRENT_* para que funcione tanto solo como con add_subdirectory desde test_. Compila solo (probado).
+- test CMakeLists raiz: variable de cache GW_SRC_DIR (defecto ../src_GitWrapper; si falta: FATAL_ERROR claro, probado con /nonexistent) y GW_DOC_DIR (defecto ../doc_GitWrapper; ningun test la necesita, solo un aviso STATUS si falta). Construye el programa (add_subdirectory) y git_wrapper_tests (mismas fuentes y mismo nombre).
+- Tests de Python (112 de pytest): en el original NO estaban en ctest (se corrian a mano con `cd scripts && uv run pytest`). Los registre como UN test extra de ctest, git_wrapper_builder_pytest, que se SALTA (Skipped) si Python3_EXECUTABLE no tiene pytest. conftest.py pone en sys.path el hermano src_GitWrapper/scripts (variable de entorno GW_SRC_DIR); test_pyz.py usa esa ruta en vez de parents[1]. pyproject.toml en src_: quitada la seccion [tool.pytest.ini_options] (ahora en test_/builder_tests/pytest.ini).
+- doc: AGENTS.md (CLAUDE.md es enlace a el) lleva cabecera "SPLIT LAYOUT" con rutas viejas -> nuevas; capitulo 05 del manual actualizado con el comando de pytest del reparto. El resto del texto queda con rutas viejas (historico).
+- Rutas ~: ninguna en src_ ni test_. En doc_ una sola, historica: docs/manual/latexmkrc linea 16 (ruta absoluta de la clase apa7x, igual que el original, sin tocar).
+
+3. TABLA DE PRUEBAS (Debug, Ninja)
+prueba                      linea base (original)              reparto (test_GitWrapper)
+git_wrapper_tests (ctest)   Passed (3 de 3 corridas)           Passed (3 de 3)
+pytest builder (112)        112 passed (uv run pytest, venv)   112 passed; en ctest: git_wrapper_builder_pytest Passed (3 de 3)
+Total ctest: base 1 test; reparto 2 (el extra es el pytest, declarado). Sin diferencias de resultado. No hubo intermitentes.
+Manual LaTeX: latexmk -lualatex en copia privada, original y doc_ -> rc 0, 17 paginas ambos.
+Sin pytest en el interprete (caso del usuario sin venv): git_wrapper_builder_pytest = Skipped, el resto pasa.
+Nota: pytest se obtuvo con `uv run pytest` (descarga de PyPI) en _scratch/venv_gw_orig; sin red no se puede reproducir la linea base de pytest.
+
+4. QUE HABRIA QUE CAMBIAR EN EL ORIGINAL Y CONSUMIDORES
+- packaging/arch/PKGBUILD clona https://github.com/minervarr/git_Wrapper.git y construye con cmake en la raiz: al partir, la fuente seria src_GitWrapper (url/source y nombre de carpeta $srcdir/git_wrapper a ajustar); check() ya no encuentra git_wrapper_tests dentro de src_ (se salta en silencio). Decision pendiente: no tocado (el .zst instalado no cambia).
+- La herramienta de build (scripts/build.sh aur) y la documentacion (README, docs/USAGE) siguen hablando de un repo unico; solo la cabecera de AGENTS.md mapea rutas.
+- Cuidado al compilar desde el original: no tocar /usr/bin/git_wrapper (se usa para commitear).
+
+5. NO CLASIFICADO / A CONFIRMAR
+- manifest.json en src_ (lo lee CMake para la version). docs/ROADMAP.md y USAGE.md en .md (existian asi; las reglas nuevas piden .tex solo para docs nuevas).
+- Scratch: ~/pkg_t30/split/_scratch/{orig_GitWrapper,b_gw_*,venv_gw_orig,doc_run_GW*}.
+
+\end{Verbatim}
+\end{document}
